@@ -23,3 +23,18 @@ Licence:
     http://www.lfd.uci.edu/~gohlke/pythonlibs/ and then installed with pip locally:
     python pip install GDAL-2.1.3-cp27-cp27m-win32.whl
     )
+
+## Usage
+The main method is mapMatch. 
+Based on the Viterbi algorithm for Hidden Markov models,
+see https://en.wikipedia.org/wiki/Viterbi_algorithm.
+It gets trackpoints and segments, and returns the most probable segment path (a list of segments) for the list of points.
+### Inputs:
+        @param track = a shape file (filename) representing a track, can also be unprojected (WGS84)
+        @param segments = a shape file of network segments, should be projected (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord)
+        @param decayconstantNet (optional) = the network distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
+        @param decayConstantEu (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
+        @param maxDist (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates.
+
+### note: 
+depending on the type of movement, optional parameters need to be fine tuned to get optimal results.
