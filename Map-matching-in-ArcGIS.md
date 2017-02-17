@@ -26,6 +26,8 @@ Created:     17/02/2017
     
 
 ## Usage
+Example:
+
 `arcpy.env.workspace = 'C:/Users/simon/Documents/GitHub/mapmatching'`
 
 `opt = mapMatch('testTrack.shp', 'testSegments.shp')`
@@ -34,20 +36,34 @@ Created:     17/02/2017
 
 `exportPath(opt, 'testTrack.shp')`
 
+Results are shown here:
+
+<img src="https://github.com/simonscheider/mapmatching/blob/master/example.PNG" width="500" />
+
+
 The main method is _mapMatch_. Based on the Viterbi algorithm for Hidden Markov models,
-see https://en.wikipedia.org/wiki/Viterbi_algorithm.
-It gets trackpoints and segments, and returns the most probable segment path (a list of segments) for the list of points.
+see https://en.wikipedia.org/wiki/Viterbi_algorithm, it gets trackpoints and segments, and returns the most probable segment path (a list of segments) for the list of points.
 
-### Inputs:
-@param **track** = a shape file (filename) representing a track, can also be unprojected (WGS84)
+### Method _mapMatch_:
+* @param **track** = a shape file (filename) representing a track, can be unprojected (WGS84)
         
-@param **segments** = a shape file of network segments, should be _projected_ (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord)
+* @param **segments** = a shape file of network segments, should be _projected_ (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord)
         
-@param _decayconstantNet_ (optional) = the network distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
+* @param _decayconstantNet_ (optional) = the network distance (in meter) after which the match probability falls under 0.34 ([exponential decay](https://en.wikipedia.org/wiki/Exponential_decay)). Default is 30 meters.
         
-@param _decayConstantEu_ (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
+* @param _decayConstantEu_ (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). Default is 10 meters.
         
-@param _maxDist_ (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates.
+* @param _maxDist_ (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates. Default is 50 meters.
 
-### Note: 
+* result = delivers back a path (a list of segment ids)
+
+#### Note: 
 Depending on the type of movement, optional parameters need to be fine tuned to get optimal results.
+
+### Method _exportPath_ :
+exports the path into a shape file
+
+
+
+
+
