@@ -34,16 +34,20 @@ Created:     17/02/2017
 
 `exportPath(opt, 'testTrack.shp')`
 
-The main method is mapMatch. Based on the Viterbi algorithm for Hidden Markov models,
+The main method is _mapMatch_. Based on the Viterbi algorithm for Hidden Markov models,
 see https://en.wikipedia.org/wiki/Viterbi_algorithm.
 It gets trackpoints and segments, and returns the most probable segment path (a list of segments) for the list of points.
 
 ### Inputs:
-        @param track = a shape file (filename) representing a track, can also be unprojected (WGS84)
-        @param segments = a shape file of network segments, should be projected (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord)
-        @param decayconstantNet (optional) = the network distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
-        @param decayConstantEu (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
-        @param maxDist (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates.
+@param **track** = a shape file (filename) representing a track, can also be unprojected (WGS84)
+        
+@param **segments** = a shape file of network segments, should be _projected_ (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord)
+        
+@param _decayconstantNet_ (optional) = the network distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
+        
+@param _decayConstantEu_ (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). (note this is the inverse of lambda)
+        
+@param _maxDist_ (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates.
 
 ### Note: 
-depending on the type of movement, optional parameters need to be fine tuned to get optimal results.
+Depending on the type of movement, optional parameters need to be fine tuned to get optimal results.
