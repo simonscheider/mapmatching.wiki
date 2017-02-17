@@ -1,6 +1,5 @@
 # Map Matcher
 
-## Purpose:   
 This python script allows map matching (matching of track points to a network)
 in arcpy using a Hidden Markov model with
 probabilities parameterized based on spatial + network distances.
