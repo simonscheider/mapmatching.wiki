@@ -10,23 +10,28 @@ Follows the ideas in Newson, Krumm (2009):
 Author:      Simon Scheider
 
 Created:     17/02/2017
-Copyright:   (c) simon 2017
-Licence:     
+   
 
 ## The code is written in Python 2.7 and depends on:
 
 * arcpy (ships with ArcGIS and its own Python 2.7)
 * [networkx](https://networkx.github.io) 
- `python pip install networkx
+
+`python pip install networkx`
+
 * note: requires installing GDAL first, which can be obtained as a windows wheel from [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
      and then installed with pip locally:
-    `python pip install GDAL-2.1.3-cp27-cp27m-win32.whl
+
+`python pip install GDAL-2.1.3-cp27-cp27m-win32.whl`
     
 
 ## Usage
 `arcpy.env.workspace = 'C:/Users/simon/Documents/GitHub/mapmatching'`
+
 `opt = mapMatch('testTrack.shp', 'testSegments.shp')`
+
 `#outputs testTrack_path.shp`
+
 `exportPath(opt, 'testTrack.shp')`
 
 The main method is mapMatch. Based on the Viterbi algorithm for Hidden Markov models,
