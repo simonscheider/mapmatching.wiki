@@ -11,7 +11,9 @@ Author:      Simon Scheider
 Created:     16/03/2017
    
 
-## The code is written in Python 2.7 and depends on:
+## Installation
+
+The code is written in Python 2.7 and depends on:
 
 * arcpy (ships with ArcGIS and its own Python 2.7)
 * [networkx](https://networkx.github.io) 
@@ -23,7 +25,8 @@ Created:     16/03/2017
 
 `python pip install GDAL-2.1.3-cp27-cp27m-win32.whl`
 
-To install the mapmatcher module, simply download and execute this windows executable [mapmatching/dist/mapmatcher-1.0.win32.exe](https://github.com/simonscheider/mapmatching/blob/master/dist/mapmatcher-1.0.win32.exe).    
+To install the mapmatcher module, simply download and execute this windows executable:
+- [mapmatching/dist/mapmatcher-1.0.win32.exe](https://github.com/simonscheider/mapmatching/blob/master/dist/mapmatcher-1.0.win32.exe).    
 
 ## Usage
 
