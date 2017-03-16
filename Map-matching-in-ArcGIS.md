@@ -64,8 +64,18 @@ exports the path into a shape file
 
 
 # mapMatch.pyt (ArcGIS Python toolbox)
-To use the Python method inside of an ArcGIS toolbox, you need to do the following:
+To use the Python method as an ArcGIS toolbox, you need to do the following:
 
+1. In your ArcGIS Python version (e.g. Folder `C:\Python27\ArcGIS10.3\Lib\site-packages`), install required modules for GDAL and networkx in a cmd window:
+if you have not installed it yet, install pip (http://pip.readthedocs.io/en/latest/installing/). 
+Download a suitable GDAL wheel from [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/). Then execute:
+`python pip install GDAL-2.1.3-cp27-cp27m-win32.whl`
+`python pip install networkx`
 
+2. Install mapmatcher Python module by downloading and executing the windows executable [mapmatching/dist/mapmatcher-1.0.win32.exe](https://github.com/simonscheider/mapmatching/blob/master/dist/mapmatcher-1.0.win32.exe). Make sure you select exactly the Python installation that ships with your ArcGIS as a target folder.
+
+3. Download the ArcGIS Python toolbox [mapMatch.pyt](https://github.com/simonscheider/mapmatching/blob/master/mapMatch.pyt), together with meta data files [mapMatch.mapMatch.pyt.xml](https://github.com/simonscheider/mapmatching/blob/master/mapMatch.mapMatch.pyt.xml) and [mapMatch.pyt.xml](https://github.com/simonscheider/mapmatching/blob/master/mapMatch.pyt.xml) and drop it anywhere on your computer.
+
+4. Now you can open the toolbox by clicking on it inside an ArcGIS Catalog Window.
 
 
