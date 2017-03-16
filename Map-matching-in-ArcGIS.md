@@ -8,7 +8,7 @@ Follows the ideas in Newson, Krumm (2009):
 
 Author:      Simon Scheider
 
-Created:     17/02/2017
+Created:     16/03/2017
    
 
 ## The code is written in Python 2.7 and depends on:
@@ -44,15 +44,15 @@ The main method is _mapMatch_. Based on the Viterbi algorithm for Hidden Markov 
 see https://en.wikipedia.org/wiki/Viterbi_algorithm, it gets trackpoints and segments, and returns the most probable segment path (a list of segments) for the list of points.
 
 ### Method _mapMatch_:
-* @param **track** = a shape file (filename) representing a track, can be unprojected (WGS84)
+* @param **track** = a shape file (filename) with point geometries representing a track, can be unprojected (WGS84). The order of points in this file should reflect the temporal order.
         
-* @param **segments** = a shape file of network segments, should be _projected_ (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord)
+* @param **segments** = a shape file of network segments, should be _projected_ (in meter) to compute Euclidean distances properly (e.g. GCS Amersfoord). _Note_: To compute network distances, the script turns this network into a graph using [networkx](https://networkx.github.io), based on coincidence of segment end points. It is therefore important that logically connected segments are also geometrically connected (no geometrical errors). Other than this, the script does have other requirements for the network.
         
-* @param _decayconstantNet_ (optional) = the network distance (in meter) after which the match probability falls under 0.34 ([exponential decay](https://en.wikipedia.org/wiki/Exponential_decay)). Default is 30 meters.
+* @param _decayconstantNet_ (optional) = the network distance (in meter) after which the match probability falls under 0.34 ([exponential decay](https://en.wikipedia.org/wiki/Exponential_decay)). Default is 30 meters. This distance parameter depends on the intervals between successing points in the track.
         
-* @param _decayConstantEu_ (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). Default is 10 meters.
+* @param _decayConstantEu_ (optional) = the Euclidean distance (in meter) after which the match probability falls under 0.34 (exponential decay). Default is 10 meters. This distance parameter depends on the measurement accuracy of tracking points.
         
-* @param _maxDist_ (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates. Default is 50 meters.
+* @param _maxDist_ (optional) = the Euclidean distance threshold (in meter) for taking into account segments candidates. Default is 50 meters. Depends also on measurement accuracy of track points.
 
 * result = delivers back a path (a list of segment ids)
 
@@ -62,6 +62,9 @@ Depending on the type of movement, optional parameters need to be fine tuned to 
 ### Method _exportPath_ :
 exports the path into a shape file
 
+
+# mapMatch.pyt (ArcGIS Python toolbox)
+To use the Python method inside of an ArcGIS toolbox, you need to do the following:
 
 
 
