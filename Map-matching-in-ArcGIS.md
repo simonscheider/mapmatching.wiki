@@ -22,9 +22,11 @@ Created:     16/03/2017
      and then installed with pip locally:
 
 `python pip install GDAL-2.1.3-cp27-cp27m-win32.whl`
-    
+
+To install the mapmatcher module, simply download and execute this windows executable [mapmatching/dist/mapmatcher-1.0.win32.exe](https://github.com/simonscheider/mapmatching/blob/master/dist/mapmatcher-1.0.win32.exe).    
 
 ## Usage
+
 Example:
 
 `arcpy.env.workspace = 'C:/Users/simon/Documents/GitHub/mapmatching'`
